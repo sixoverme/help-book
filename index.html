@@ -6,251 +6,323 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Hamilton County Help Book</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700&family=Archivo:wght@800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Condensed:wght@400;600;800&family=Libre+Franklin:ital,wght@0,600;0,800;0,900;1,800&family=Ultra&family=Anton&family=Yellowtail&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #F7E58A;
-    --paper-edge: #E9D16A;
-    --ink: #000;
-    --white: #fff;
-    --gray: #4A4A4A;
-    --desk: #3B3A36;
-    --alarm: #B3121F;
-    --narrow: "Archivo Narrow", "Liberation Sans Narrow", "Arial Narrow", sans-serif;
-    --heavy: "Archivo", "Liberation Sans", Arial, sans-serif;
+    --yellow: #EFD34C;
+    --newsprint: #E8E5DA;
+    --cover: #F3D53A;
+    --red: #D2361F;
+    --desk: #3A3028;
+    --cond: "Encode Sans Condensed", "Liberation Sans Narrow", "Arial Narrow", sans-serif;
+    --frank: "Libre Franklin", "Liberation Sans", Arial, sans-serif;
+    --slab: "Ultra", Georgia, serif;
+    --tall: "Anton", Impact, sans-serif;
+    --script: "Yellowtail", cursive;
     --pw: 600px; --ph: 776px; --fs: 12px; --bh: 680px;
+
+    /* Newsprint, drawn as noise: specks, long fibers, uneven ink take-up. */
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='g' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38 0 0 0 0 .31 0 0 0 0 .2 0 0 0 1 -.46'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    --fiber: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='f' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .45' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .35 0 0 0 0 .22 0 0 0 .5 -.24'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+    --mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .25 0 0 0 .34 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
+  html { background: #251E19; }
   body {
-    background: var(--desk); color: var(--ink); overflow: hidden;
-    font: 400 var(--fs)/1.28 var(--narrow); font-variant-numeric: tabular-nums;
+    background: radial-gradient(ellipse at 50% 42%, #5A4B3D 0%, var(--desk) 58%, #251E19 100%);
+    color: #000; overflow: hidden;
+    font: 400 var(--fs)/1.27 var(--cond); font-variant-numeric: tabular-nums;
   }
   a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--alarm); outline-offset: 2px; }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
   button { font: inherit; cursor: pointer; }
 
   /* Toolbar */
   #bar {
     position: fixed; inset: 0 0 auto 0; height: 52px; z-index: 5;
     display: flex; align-items: center; gap: 8px; padding: 0 12px;
-    background: var(--ink); color: var(--paper); font-size: 16px;
+    background: rgba(0,0,0,.38); color: var(--newsprint);
   }
   #bar button {
-    background: var(--paper); color: var(--ink); border: 0; height: 36px;
-    padding: 0 12px; font-weight: 700; font-size: 15px;
+    background: var(--newsprint); color: #000; border: 0; border-radius: 3px;
+    height: 38px; padding: 0 14px; font: 800 15px var(--frank);
   }
-  #bar .pg { min-width: 5.5em; text-align: center; font-weight: 600; }
+  #bar .pg { min-width: 6em; text-align: center; font: 600 15px var(--cond); }
   #bar .grow { flex: 1; }
   #q {
-    width: min(22rem, 40vw); height: 36px; border: 0; padding: 0 10px;
-    font: inherit; font-size: 15px; background: var(--white);
+    width: min(22rem, 40vw); height: 38px; border: 0; border-radius: 3px; padding: 0 10px;
+    font: 400 16px var(--cond); background: var(--newsprint);
   }
   #results {
     position: fixed; top: 52px; right: 12px; z-index: 6; width: min(26rem, calc(100vw - 24px));
-    max-height: 70vh; overflow: auto; background: var(--white); font-size: 15px;
-    box-shadow: 0 8px 24px rgba(0,0,0,.35);
+    max-height: 70vh; overflow: auto; background: var(--newsprint); font-size: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45);
   }
   #results a {
-    display: flex; justify-content: space-between; gap: 1rem; padding: 8px 12px;
-    text-decoration: none; border-bottom: 1px solid #ddd;
+    display: flex; justify-content: space-between; gap: 1rem; padding: 9px 12px;
+    text-decoration: none; border-bottom: 1px solid rgba(0,0,0,.2);
   }
-  #results a small { color: var(--gray); white-space: nowrap; }
-  #results p { margin: 0; padding: 10px 12px; color: var(--gray); }
+  #results a small { white-space: nowrap; }
+  #results p { margin: 0; padding: 10px 12px; }
 
-  /* Stage and spread */
+  /* Stage, book, stacks */
   #stage {
     position: fixed; inset: 52px 0 0 0; display: flex;
     align-items: center; justify-content: center;
   }
-  #book { position: relative; display: flex; }
-  #book.building { visibility: hidden; position: absolute; left: -99999px; }
-  .page {
-    display: none; position: relative; width: var(--pw); height: var(--ph);
-    background: var(--paper); padding: calc(var(--fs) * 1.6) calc(var(--fs) * 1.8);
-    flex-direction: column; overflow: hidden;
+  #book { position: relative; display: flex; filter: drop-shadow(0 14px 22px rgba(0,0,0,.55)); }
+  #book.building { visibility: hidden; position: absolute; left: -99999px; filter: none; }
+  .stack {
+    position: absolute; top: 2px; height: calc(var(--ph) - 1px); pointer-events: none;
   }
-  .building .page { display: flex; }
-  .page.on { display: flex; }
-  .spread .page.on + .page.on { box-shadow: inset 14px 0 18px -12px rgba(0,0,0,.35); }
-  .spread .page.on:first-child:not(:last-child),
-  .spread .page.left { box-shadow: inset -14px 0 18px -12px rgba(0,0,0,.35); }
+  .stack.L { right: 100%; border-radius: 3px 0 0 3px; box-shadow: inset 2px 0 3px rgba(0,0,0,.35); }
+  .stack.R { left: 100%; border-radius: 0 3px 3px 0; box-shadow: inset -2px 0 3px rgba(0,0,0,.35); }
+  .stack .mk { position: absolute; display: block; background: #000; pointer-events: auto; }
+
+  /* Pages */
+  .page, .ghost {
+    position: relative; display: flex; flex-direction: column;
+    padding: calc(var(--fs) * 1.5) calc(var(--fs) * 2.2) calc(var(--fs) * 1.5);
+  }
+  .page {
+    display: none; width: var(--pw); height: var(--ph); overflow: hidden;
+    background-color: var(--pc);
+    background-image: var(--grain), var(--fiber), var(--mottle);
+  }
+  .page.yellow { --pc: var(--yellow); }
+  .page.white { --pc: var(--newsprint); }
+  .page.cover { --pc: var(--cover); background-image: var(--grain), var(--mottle); padding: 0; }
+  .building .page, .page.on { display: flex; }
+  .body, .hd, .tab { text-shadow: 0 0 .6px rgba(0,0,0,.45); }
+
+  /* What's printed on the back of this leaf, seen through thin paper. */
+  .ghost {
+    position: absolute; inset: 0; z-index: 3; pointer-events: none;
+    transform: scaleX(-1); opacity: .042; filter: blur(.55px); mix-blend-mode: multiply;
+  }
+  .ghost .dog { display: none; }
+
+  /* Gutter: the page curves down into the binding. */
+  .page::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+  .page.verso::after { background: linear-gradient(to left, rgba(45,28,0,.34), rgba(45,28,0,.12) 2.5%, rgba(45,28,0,0) 8%, rgba(255,250,220,.12) 11%, rgba(255,250,220,0) 17%); }
+  .page.recto::after { background: linear-gradient(to right, rgba(45,28,0,.34), rgba(45,28,0,.12) 2.5%, rgba(45,28,0,0) 8%, rgba(255,250,220,.12) 11%, rgba(255,250,220,0) 17%); }
+  .page.cover::after { background: linear-gradient(to right, rgba(0,0,0,.22), rgba(0,0,0,0) 1.3%, rgba(0,0,0,0) 2.8%, rgba(0,0,0,.14) 3.1%, rgba(255,255,255,.16) 3.5%, rgba(0,0,0,0) 4.6%); }
+
   .turn { animation: turn .14s ease-out; }
-  @keyframes turn { from { opacity: .4; transform: translateX(var(--dir, 12px)); } }
+  @keyframes turn { from { opacity: .5; transform: translateX(var(--dir, 12px)); } }
   @media (prefers-reduced-motion: reduce) { .turn { animation: none; } }
 
-  .guide {
-    display: grid; grid-template-columns: 1fr auto 1fr; gap: 1em; align-items: baseline;
-    font-weight: 700; border-bottom: 2px solid var(--ink); padding-bottom: .25em;
-    margin-bottom: .6em; min-height: 1.6em;
+  /* Running head: page number in the outer corner, guide words, section. */
+  .hd {
+    display: flex; align-items: baseline; gap: .8em; height: 2.05em; flex: none; overflow: hidden;
+    border-bottom: 1.5px solid #000; padding-bottom: .2em; margin-bottom: .55em;
   }
-  .guide .gl { text-align: left; } .guide .gr { text-align: right; }
-  .guide .gc { font-family: var(--heavy); font-weight: 900; letter-spacing: .02em; }
-  .guide span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .recto .hd { flex-direction: row-reverse; }
+  .hd .num { font: 900 1.6em/1 var(--frank); }
+  .hd .gw { flex: 1; min-width: 0; font-weight: 800; font-size: 1.05em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .recto .hd .gw { text-align: right; }
+  .hd .sec { font: 800 .92em/1 var(--frank); text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; }
   .body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
-  .folio {
-    display: flex; justify-content: space-between; border-top: 1px solid var(--ink);
-    padding-top: .3em; margin-top: .5em; font-size: .9em;
+
+  /* Bleed tab: a black block printed off the outer edge, one height per section. */
+  .tab {
+    position: absolute; z-index: 2; width: 1.9em; padding: .8em 0;
+    font: 800 calc(var(--fs) * .8)/1 var(--frank); letter-spacing: .05em; text-transform: uppercase;
+    background: #000; color: var(--pc); writing-mode: vertical-rl; white-space: nowrap;
+    display: flex; align-items: center; justify-content: center;
   }
-  .page:nth-child(odd) .folio { flex-direction: row-reverse; }
-  .folio .num { font-weight: 700; }
+  .tab[hidden] { display: none; }
+  .recto .tab { right: 0; }
+  .verso .tab { left: 0; transform: rotate(180deg); }
 
   /* Topic opener */
-  .th { margin-bottom: .6em; }
+  .th { margin-bottom: .5em; }
   .th h2 {
-    margin: 0; font-family: var(--heavy); font-weight: 900; text-transform: uppercase;
-    font-size: 2.6em; line-height: .95; letter-spacing: -.01em;
-    border-bottom: 5px solid var(--ink); padding-bottom: .1em;
+    margin: 0; font: 900 2.05em/1 var(--frank); text-transform: uppercase; letter-spacing: -.005em;
+    border-bottom: 3px solid #000; padding-bottom: .08em;
   }
-  .th .xref { margin-top: .35em; font-style: italic; }
-  .th .xref a { font-style: normal; font-weight: 700; text-decoration: none; border-bottom: 1px solid; }
+  .th .xref { margin-top: .3em; font-style: italic; }
+  .th .xref a { font-style: normal; font-weight: 800; text-decoration: none; border-bottom: 1px solid; }
+  .th p { margin: .35em 0 0; }
 
-  /* Ads */
-  .ads { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: .7em; margin-bottom: .7em; }
-  .ad {
-    position: relative; overflow: hidden; background: var(--white);
-    border: 2px solid var(--ink); display: flex; flex-direction: column;
+  /* Leader dots */
+  .dots {
+    flex: 1 0 .8em; align-self: flex-end; height: .32em; margin-bottom: .3em;
+    background: radial-gradient(circle, #000 .055em, transparent .075em) left center / .3em .3em repeat-x;
   }
+
+  /* Yellow page listings */
+  .cols { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(var(--cols), 1fr); column-gap: 1.2em; }
+  .col { min-height: 0; overflow: hidden; }
+  .cols .col + .col { border-left: 1px solid #000; padding-left: 1.2em; margin-left: -.6em; }
+  .entry { padding: .2em 0 .42em; }
+  .entry .nm { font-weight: 800; font-size: 1.06em; line-height: 1.15; }
+  .entry .ln { display: flex; gap: .3em; align-items: flex-end; }
+  .entry .addr { overflow-wrap: anywhere; }
+  .entry .tel { font-weight: 800; white-space: nowrap; text-decoration: none; }
+  .entry .tel a { text-decoration: none; }
+  .entry .sub { padding-left: .9em; font-size: .9em; line-height: 1.22; overflow-wrap: anywhere; }
+  .entry .see { padding-left: .9em; font-weight: 800; font-style: italic; }
+  .entry .see a { text-decoration: none; border-bottom: 1px solid; }
+  .entry.has-ad .nm { font-size: 1.14em; }
+  .entry.tier-bold .nm { font: 900 1.2em/1.1 var(--frank); }
+  .entry.flash { animation: flash 1.2s ease-out; }
+  @keyframes flash { 0%, 40% { background: rgba(255,255,255,.7); } }
+  .waiting { font-style: italic; padding: .4em 0; }
+
+  /* White pages */
+  .wl-h { font: 900 1.9em/1 var(--frank); border-bottom: 2px solid #000; margin: .25em 0 .15em; }
+  .wl { display: flex; gap: .3em; align-items: flex-end; padding: .07em 0; }
+  .wl .t { padding-left: 1em; text-indent: -1em; }
+  .wl .t b { font-weight: 800; }
+  .wl .tel { font-weight: 800; white-space: nowrap; }
+  .wl .tel a { text-decoration: none; }
+
+  /* Display ads. They sit on the paper, like the real thing. Red is the one spot color. */
+  .ads { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: .7em; margin-bottom: .7em; }
+  .ad { position: relative; overflow: hidden; display: flex; flex-direction: column; }
   .ad.t-half { grid-column: 1 / -1; height: calc(var(--bh) * .44); }
   .ad.t-quarter { height: calc(var(--bh) * .42); }
   .ad.t-column { min-height: calc(var(--bh) * .2); }
-  .one .ad.t-half { height: calc(var(--bh) * .62); }
+  .one .ad.t-half { height: calc(var(--bh) * .6); }
   .one .ad.t-quarter { height: calc(var(--bh) * .5); }
-  .ad-hd { font-family: var(--heavy); font-weight: 900; line-height: 1; padding: .45em .55em; }
-  .ad .ad-hd { padding-right: 5.5em; }
-  .s-frame .ad-hd { padding-right: .55em; padding-top: 1.3em; }
-  .t-half .ad-hd { font-size: 2.3em; }
-  .t-quarter .ad-hd { font-size: 1.55em; }
-  .t-column .ad-hd { font-size: 1.15em; }
-  .ad-body { flex: 1; display: flex; flex-direction: column; padding: 0 .7em .55em; min-height: 0; }
-  .ad-tag { font-weight: 700; font-size: 1.1em; margin-bottom: .3em; }
-  .t-half .ad-tag { font-size: 1.35em; }
-  .ad ul { margin: 0 0 .3em; padding-left: 1.1em; }
-  .t-half ul { columns: 2; column-gap: 1.5em; font-size: 1.15em; }
+  .ad-hd { line-height: 1; padding: .42em 5.2em .2em .55em; }
+  .ad-body { flex: 1; display: flex; flex-direction: column; padding: 0 .65em .5em; min-height: 0; }
+  .ad-tag { font-weight: 800; font-size: 1.08em; margin: .15em 0 .3em; line-height: 1.15; }
+  .t-half .ad-tag { font-size: 1.3em; }
+  .ad ul { margin: 0 0 .35em; padding-left: 1.1em; }
+  .t-half ul { columns: 2; column-gap: 1.5em; font-size: 1.12em; }
   .ad li { margin: .05em 0; break-inside: avoid; }
-  .ad-tel { font-family: var(--heavy); font-weight: 900; margin-top: auto; line-height: 1; }
-  .t-half .ad-tel { font-size: 2.8em; }
-  .t-quarter .ad-tel { font-size: 1.8em; }
-  .t-column .ad-tel { font-size: 1.3em; }
+  .ad-tel { margin-top: auto; display: flex; align-items: center; gap: .22em; line-height: 1; white-space: nowrap; }
   .ad-tel a { text-decoration: none; }
-  .ad-ft { font-size: .95em; margin-top: .3em; }
+  .ad-tel .hs { width: .78em; height: .78em; fill: currentColor; flex: none; }
+  .ad-ft { font-size: .92em; margin-top: .35em; line-height: 1.2; }
   .ad-sample {
-    position: absolute; top: 0; right: 0; background: var(--alarm); color: var(--white);
-    font-size: .8em; font-weight: 700; padding: .05em .4em;
+    position: absolute; top: .35em; right: .35em; z-index: 2;
+    font: 600 .72em/1.3 var(--cond); background: var(--yellow); color: #000; border: 1px solid #000; padding: 0 .35em;
   }
-  .s-band .ad-hd { background: var(--ink); color: var(--paper); }
-  .s-frame { border: 5px double var(--ink); }
-  .s-frame .ad-hd { text-align: center; border-bottom: 2px solid var(--ink); margin: 0 .5em .4em; }
-  .s-frame .ad-tel { text-align: center; }
-  .s-split { border-width: 3px; }
-  .s-split .ad-hd { border-left: 10px solid var(--ink); margin: .4em .5em .3em; padding-left: .4em; }
-  .s-split .ad-tel { background: var(--ink); color: var(--white); padding: .2em .3em; align-self: flex-start; }
-  .s-plain .ad-hd { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 3px; }
+  .t-half .ad-hd { font-size: 2.2em; } .t-quarter .ad-hd { font-size: 1.45em; } .t-column .ad-hd { font-size: 1.1em; }
+  .t-half .ad-tel { font-size: 2.7em; } .t-quarter .ad-tel { font-size: 1.75em; } .t-column .ad-tel { font-size: 1.3em; }
+  .burst { position: absolute; right: .55em; top: 1.9em; width: 5em; height: 5em; z-index: 1; }
+  .burst polygon { fill: var(--red); }
+  .burst text { fill: var(--yellow); font-family: var(--frank); font-weight: 900; text-anchor: middle; }
+  .has-burst .ad-hd { padding-right: 6.4em; }
+  .has-burst .ad-tag, .has-burst ul { margin-right: 5.2em; }
+  .t-half.has-burst ul { margin-right: 0; columns: 1; }
 
-  /* Listings */
-  .cols { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(var(--cols), 1fr); column-gap: 1.2em; }
-  .col { min-height: 0; overflow: hidden; }
-  .cols .col + .col { border-left: 1px solid var(--ink); padding-left: 1.2em; margin-left: -.6em; }
-  .entry { padding: .3em 0 .35em; border-bottom: 1px dotted rgba(0,0,0,.45); }
-  .entry .nm { font-weight: 700; text-transform: uppercase; font-size: 1.02em; line-height: 1.15; }
-  .entry .ln { display: flex; gap: .3em; align-items: baseline; }
-  .entry .addr { overflow-wrap: anywhere; }
-  .entry .dots { flex: 1; min-width: .8em; border-bottom: 1.5px dotted var(--ink); transform: translateY(-.3em); }
-  .entry .tel { font-weight: 700; white-space: nowrap; text-decoration: none; }
-  .entry .sub { font-size: .92em; color: var(--gray); overflow-wrap: anywhere; }
-  .entry .see { font-weight: 700; font-style: italic; }
-  .entry .see a { text-decoration: none; border-bottom: 1px solid; }
-  .entry.has-ad .nm { font-size: 1.12em; }
-  .entry.tier-bold .nm { font-family: var(--heavy); font-weight: 900; font-size: 1.15em; }
-  .entry.flash { animation: flash 1.2s ease-out; }
-  @keyframes flash { 0%, 40% { background: var(--white); } }
-  .waiting { font-style: italic; padding: .4em 0; }
+  .a-franklin { border: 3px solid #000; }
+  .a-franklin .ad-hd { font-family: var(--frank); font-weight: 900; letter-spacing: -.01em; }
+  .a-franklin ul { list-style: square; }
+  .a-franklin .ad-tel { font-family: var(--frank); font-weight: 900; }
+  .a-franklin.red .ad-tel { color: var(--red); }
+
+  .a-reverse { border: 2px solid #000; }
+  .a-reverse .ad-hd { background: #000; color: var(--yellow); font-family: var(--frank); font-weight: 900; padding-top: .45em; padding-bottom: .4em; margin-bottom: .35em; }
+  .a-reverse.red .ad-hd { background: var(--red); }
+  .a-reverse .ad-tel { font-family: var(--frank); font-weight: 900; }
+
+  .a-slab { border: 4px solid #000; box-shadow: inset 0 0 0 3px var(--yellow), inset 0 0 0 4.5px #000; text-align: center; }
+  .a-slab .ad-hd { font-family: var(--slab); font-weight: 400; padding: .65em 4.6em .15em; }
+  .a-slab .ad-tag { font: 400 1.45em/1.05 var(--script); }
+  .t-half.a-slab .ad-tag { font-size: 1.9em; }
+  .a-slab.red .ad-tag { color: var(--red); }
+  .a-slab ul { list-style: none; padding: 0; }
+  .a-slab .ad-tel { align-self: center; background: #000; color: var(--yellow); border-radius: 2em; padding: .14em .65em .16em; font-family: var(--frank); font-weight: 900; }
+
+  .a-tall { border-top: 7px solid #000; border-bottom: 2px solid #000; }
+  .a-tall .ad-hd { font-family: var(--tall); text-transform: uppercase; letter-spacing: .01em; padding-left: 0; }
+  .t-half.a-tall .ad-hd { font-size: 2.7em; } .t-quarter.a-tall .ad-hd { font-size: 1.75em; } .t-column.a-tall .ad-hd { font-size: 1.3em; }
+  .a-tall .ad-body { padding-left: 0; }
+  .a-tall .ad-tag { font: 400 1.5em/1.05 var(--script); }
+  .a-tall .ad-tel { font-family: var(--tall); font-size: 3.1em; }
+  .t-quarter.a-tall .ad-tel { font-size: 2.1em; } .t-column.a-tall .ad-tel { font-size: 1.5em; }
+  .a-tall.red .ad-tel, .a-tall.red .ad-tag { color: var(--red); }
+
+  .a-round { border: 2px solid #000; border-radius: .8em; }
+  .a-round .ad-hd { font-family: var(--frank); font-weight: 800; font-style: italic; padding-top: .55em; }
+  .a-round .ad-tel { align-self: flex-start; background: #000; color: var(--yellow); border-radius: .3em; padding: .12em .4em .14em; font-family: var(--frank); font-weight: 900; }
+  .a-round.red .ad-tel { background: var(--red); }
 
   /* Cover */
-  .cover { background: var(--paper); }
-  .cover .body { justify-content: space-between; }
-  .cover h1 {
-    margin: 0; font-family: var(--heavy); font-weight: 900; line-height: .86;
-    font-size: calc(var(--pw) * .13); letter-spacing: -.03em;
+  .cv { display: flex; flex-direction: column; height: 100%; }
+  .cv-top {
+    background: #000; color: var(--cover); padding: 1.3em 1.7em 1.1em calc(1.7em + 2%);
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 1em;
   }
-  .cover .ed { font-size: 1.5em; font-weight: 700; margin-top: .4em; }
-  .cover .inside { border: 3px solid var(--ink); padding: .7em .9em; font-size: 1.35em; background: var(--white); }
-  .cover .inside h3 { margin: 0 0 .3em; font-family: var(--heavy); font-size: 1em; }
-  .cover .inside a { display: flex; gap: .4em; text-decoration: none; }
-  .cover .stamp {
-    align-self: flex-start; border: 3px solid var(--alarm); color: var(--alarm);
-    font-weight: 700; font-size: 1.25em; padding: .2em .5em; transform: rotate(-2deg);
-  }
-  .dotrow { display: flex; gap: .4em; align-items: baseline; }
-  .dotrow .dots { flex: 1; border-bottom: 1.5px dotted var(--ink); transform: translateY(-.3em); }
+  .cv-top h1 { margin: 0; font: 900 calc(var(--pw) * .135)/.84 var(--frank); letter-spacing: -.025em; }
+  .cv-top h1 span { display: block; font-size: .36em; letter-spacing: -.01em; margin-bottom: .14em; }
+  .cv-ed { text-align: right; font-weight: 600; font-size: 1.1em; line-height: 1.3; }
+  .cv-art { flex: 1; min-height: 0; position: relative; }
+  .cv-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cv-art .sun { fill: var(--red); }
+  .cv-areas { border-top: 3px solid #000; padding: .55em 1.7em .6em calc(1.7em + 2%); font-weight: 600; font-size: 1.05em; line-height: 1.35; }
+  .cv-sos { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5em; padding: 0 1.7em .7em calc(1.7em + 2%); }
+  .cv-sos a { background: #000; color: var(--cover); padding: .4em .6em .45em; text-decoration: none; }
+  .cv-sos span { display: block; font-weight: 600; font-size: .95em; line-height: 1.2; }
+  .cv-sos b { display: block; font: 900 2.5em/1 var(--frank); }
+  .cv-in { padding: 0 1.7em .3em calc(1.7em + 2%); font-size: 1.15em; }
+  .cv-in a { text-decoration: none; }
+  .cv-draft { padding: .2em 1.7em 1em calc(1.7em + 2%); color: var(--red); font-weight: 800; font-size: 1.05em; }
+  .dotrow { display: flex; gap: .4em; align-items: flex-end; }
+  .dotrow b { font-weight: 800; }
 
   /* Front matter */
-  .sos { border: 4px solid var(--alarm); background: var(--white); padding: .8em 1em; margin-bottom: 1.2em; font-size: 1.35em; }
-  .sos h2 { margin: 0 0 .3em; color: var(--alarm); font-family: var(--heavy); font-size: 1.2em; }
+  .sos { border: 3px solid #000; margin-bottom: 1.3em; font-size: 1.3em; }
+  .sos h2 { margin: 0 0 .2em; background: var(--red); color: var(--newsprint); font: 900 1em/1 var(--frank); padding: .4em .55em; }
+  .sos .dotrow { padding: .22em .55em; }
+  .sos .dotrow b { font: 900 1.15em/1.1 var(--frank); }
   .sos .dotrow b a { text-decoration: none; }
-  .howto h2, .bk h2 { font-family: var(--heavy); font-weight: 900; font-size: 1.9em; margin: 0 0 .4em; }
-  .howto ol { font-size: 1.3em; padding-left: 1.3em; margin: 0; }
+  .howto h2, .bk h2 { font: 900 1.75em/1.05 var(--frank); margin: 0 0 .45em; }
+  .howto ol { font-size: 1.25em; padding-left: 1.3em; margin: 0; }
   .howto li { margin: .35em 0; }
-  .contents h2 { font-family: var(--heavy); font-weight: 900; font-size: 2.4em; margin: 0 0 .3em; text-transform: uppercase; }
-  .contents a { font-size: 1.3em; padding: .22em 0; text-decoration: none; }
-  .contents + .contents a[data-go="front"], .contents a[data-go="index"] { margin-top: .5em; }
-  .contents a b { font-weight: 700; }
-  .contents .gap { height: .6em; }
-
-  /* Index */
-  .ix-h { font-family: var(--heavy); font-weight: 900; font-size: 1.4em; border-bottom: 2px solid var(--ink); margin: .3em 0 .2em; }
-  .ix { display: flex; gap: .3em; align-items: baseline; padding: .08em 0; text-decoration: none; }
-  .ix .dots { flex: 1; min-width: .6em; border-bottom: 1.5px dotted var(--ink); transform: translateY(-.3em); }
+  .contents h2 { font: 900 2.2em/1 var(--frank); margin: 0 0 .35em; text-transform: uppercase; border-bottom: 3px solid #000; padding-bottom: .08em; }
+  .contents a { font-size: 1.25em; padding: .2em 0; text-decoration: none; }
+  .contents h3 { margin: .7em 0 .15em; font: 800 1.15em/1.1 var(--frank); }
 
   /* Back pages */
   .bk p { font-size: 1.15em; margin: 0 0 .7em; }
   .tier { display: grid; grid-template-columns: 7.5em 1fr; gap: .8em; align-items: start;
-          border-top: 2px solid var(--ink); padding: .6em 0; font-size: 1.1em; }
-  .tier .mini { background: var(--white); border: 2px solid var(--ink); height: 4.2em; position: relative; }
-  .tier .mini i { position: absolute; background: var(--ink); }
-  .tier b { display: block; font-size: 1.15em; }
+          border-top: 2px solid #000; padding: .6em 0; font-size: 1.1em; }
+  .tier .mini { border: 1.5px solid #000; height: 4.4em; position: relative;
+                background: repeating-linear-gradient(transparent 0 .42em, rgba(0,0,0,.35) .42em .5em); }
+  .tier .mini i { position: absolute; background: #000; }
+  .tier b { display: block; font: 800 1.12em/1.2 var(--frank); }
 
-  /* Thumb tabs */
-  #thumbs { position: absolute; left: 100%; top: 0; display: flex; flex-direction: column; gap: 2px; }
-  #thumbs a {
-    display: block; text-decoration: none; background: var(--paper-edge); color: var(--ink);
-    font-weight: 700; font-size: 13px; padding: 5px 10px 5px 8px; white-space: nowrap;
-    border-left: 4px solid var(--ink); max-width: 11rem; overflow: hidden; text-overflow: ellipsis;
-  }
-  #thumbs a.on { background: var(--ink); color: var(--paper); }
-  .one #thumbs { display: none; }
+  /* Turn-the-page corners */
   .dog {
-    position: absolute; bottom: 0; width: calc(var(--fs) * 2.2); height: calc(var(--fs) * 2.2);
-    border: 0; padding: 0; z-index: 2; cursor: pointer;
-    box-shadow: -2px -2px 5px rgba(0,0,0,.28);
+    position: absolute; bottom: 0; width: calc(var(--fs) * 2.4); height: calc(var(--fs) * 2.4);
+    border: 0; padding: 0; z-index: 5; cursor: pointer;
   }
-  .dog.next { right: 0; background: linear-gradient(to top left, var(--desk) 0 50%, #D3BA55 50%); }
-  .dog.prev { left: 0; box-shadow: 2px -2px 5px rgba(0,0,0,.28);
-              background: linear-gradient(to top right, var(--desk) 0 50%, #D3BA55 50%); }
-  .dog:hover, .dog:focus-visible { width: calc(var(--fs) * 3); height: calc(var(--fs) * 3); }
-  .spread .page.left .dog.next, .spread .page.on:not(.left) .dog.prev { display: none; }
+  .dog.next { right: 0; background: linear-gradient(to top left, rgba(0,0,0,0) 0 50%, #CDB346 50%, #E3C953 80%); box-shadow: -3px -3px 6px -2px rgba(0,0,0,.35); }
+  .dog.prev { left: 0; background: linear-gradient(to top right, rgba(0,0,0,0) 0 50%, #CDB346 50%, #E3C953 80%); box-shadow: 3px -3px 6px -2px rgba(0,0,0,.35); }
+  .white .dog.next { background: linear-gradient(to top left, rgba(0,0,0,0) 0 50%, #C9C5B8 50%, #DCD9CE 80%); }
+  .white .dog.prev { background: linear-gradient(to top right, rgba(0,0,0,0) 0 50%, #C9C5B8 50%, #DCD9CE 80%); }
+  .dog:hover, .dog:focus-visible { width: calc(var(--fs) * 3.1); height: calc(var(--fs) * 3.1); }
+  .spread .verso .dog.next, .spread .recto .dog.prev { display: none; }
   .cover .dog.prev { display: none; }
-  .page:last-child .dog.next { display: none; }
-  .folio { margin-inline: calc(var(--fs) * 1.2); }
-  .print .dog { display: none; }
+  .page.last .dog.next { display: none; }
 
   /* Phone */
+  .one .cv-top { flex-direction: column; align-items: flex-start; gap: .5em; }
+  .one .cv-ed { text-align: left; }
   .one #bar { gap: 6px; padding: 0 8px; }
-  .one #bar button { padding: 0 9px; }
+  .one #bar button { padding: 0 10px; }
   .one #q { width: 100%; }
-  .one #searchwrap { display: none; position: fixed; top: 52px; left: 0; right: 0; padding: 8px; background: var(--ink); }
+  .one #searchwrap { display: none; position: fixed; top: 52px; left: 0; right: 0; padding: 8px; background: #1E1813; }
   .one #searchwrap.open { display: block; }
   #findBtn { display: none; }
   .one #findBtn { display: inline-block; }
 
-  /* Print */
-  body.print { background: #fff; overflow: visible; height: auto; }
-  .print #bar, .print #thumbs, .print #results { display: none !important; }
+  /* Print: black on white letter pages for the copier. */
+  body.print { background: #fff; overflow: visible; height: auto; --yellow: #fff; --cover: #fff; --newsprint: #fff; }
+  .print #bar, .print #results, .print .stack, .print .dog, .print .ghost { display: none !important; }
   .print #stage { position: static; display: block; }
-  .print #book { display: block; }
-  .print .page { display: flex !important; background: #fff; break-after: page; box-shadow: none !important; }
-  .print .cover, .print .ad, .print .sos, .print .cover .inside { background: #fff; }
-  .print .s-band .ad-hd { background: #000; color: #fff; }
+  .print #book { display: block; filter: none; }
+  .print .page { display: flex !important; --pc: #fff; background: #fff; break-after: page; }
+  .print .page::after { display: none; }
+  .print .body, .print .hd, .print .tab { text-shadow: none; }
+  .print .burst text { fill: #fff; }
   @media print { @page { size: letter; margin: 0; } }
 </style>
 </head>
@@ -277,12 +349,19 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;
 const digits = p => (p || "").replace(/\D/g, "");
 const tel = p => p ? `<a href="tel:${digits(p)}">${esc(p)}</a>` : "Call 211";
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const num = id => +String(id).replace(/\D/g, "") || 0;
 
 const READY = BOOK.listings.filter(l => l.status === "ready");
 const LEADS = BOOK.listings.filter(l => l.status !== "ready");
 const TITLE = Object.fromEntries(BOOK.topics);
 const TOPICS = BOOK.topics.filter(([s]) => READY.some(l => l.topics.includes(s)));
 const byName = (a, b) => a.name.localeCompare(b.name, "en", {sensitivity: "base"});
+
+// Bleed-tab sections, top of the fore-edge to the bottom.
+const SECT = [["index", "A to Z"], ...TOPICS.map(([s, t]) => [`t-${s}`, t])];
+const SLOT = Object.fromEntries(SECT.map(([k], i) => [k, i]));
+
+const HANDSET = `<svg class="hs" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.12.37 2.33.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>`;
 
 // Topics that share the most listings with this one.
 function seeAlso(slug) {
@@ -292,15 +371,93 @@ function seeAlso(slug) {
   return Object.entries(n).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([t]) => t);
 }
 
+// Street only, plus the town when it isn't Chattanooga.
+function shortAddr(a) {
+  if (!a) return "";
+  const parts = a.split(",").map(s => s.trim()).filter(Boolean);
+  let s = parts[0];
+  if (!/chattanooga/i.test(a) && parts[1]) s += ", " + parts[1].replace(/\b(TN|GA)?\s*\d{5}(-\d{4})?\b/g, "").trim();
+  return s.length > 46 ? s.slice(0, 44).replace(/\s+\S*$/, "") + "..." : s;
+}
+
+/* ---------- Cover art: two inks on cover stock, flat tint screens ---------- */
+
+function coverArt() {
+  const scr = (id, pct, cell = 4.6) =>
+    `<pattern id="${id}" width="${cell}" height="${cell}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">` +
+    `<circle cx="${cell / 2}" cy="${cell / 2}" r="${Math.sqrt(pct * cell * cell / Math.PI).toFixed(2)}"/></pattern>`;
+  let seed = 11;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const f = ([a, b]) => `${a.toFixed(1)},${b.toFixed(1)}`;
+
+  // River: short dashes, packed tighter toward the far bank.
+  let water = "";
+  for (let i = 0; i < 52; i++) {
+    const t = i / 51, y = 273 + 147 * t * t;
+    const w = 12 + rand() * 80 * (.35 + t), x = rand() * 860 - 30;
+    water += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${(.7 + 1.7 * t).toFixed(2)}"/>`;
+  }
+
+  // Walnut Street Bridge: six camelback through-truss spans shrinking toward the mountain.
+  const X0 = -60, X1 = 680;
+  const base = x => 388 - (x - X0) * (98 / (X1 - X0));
+  const ht = x => 104 - (x - X0) * (86 / (X1 - X0));
+  const g = k => .6 + .4 * Math.sin(Math.PI * (k - 1) / 6);
+  let near = "", far = "", piers = "";
+  let x = X0, L = 238;
+  for (let s = 0; s < 6; s++, x += L, L *= .72) {
+    const sx = x, sl = L;
+    const P = k => { const px = sx + sl * k / 8; return [px, base(px), ht(px)]; };
+    const B = (k, dx, dy) => { const [px, by, h] = P(k); return [px + dx * h, by + dy * h]; };
+    const T = (k, dx, dy) => { const [px, by, h] = P(k); return [px + dx * h, by - h * g(k) + dy * h]; };
+    const truss = (dx, dy) => {
+      let d = `M${f(B(0, dx, dy))}L${f(B(8, dx, dy))}M${f(B(0, dx, dy))}`;
+      for (let k = 1; k <= 7; k++) d += `L${f(T(k, dx, dy))}`;
+      d += `L${f(B(8, dx, dy))}`;
+      for (let k = 1; k <= 7; k++) d += `M${f(B(k, dx, dy))}L${f(T(k, dx, dy))}`;
+      for (let k = 1; k <= 3; k++) d += `M${f(T(k, dx, dy))}L${f(B(k + 1, dx, dy))}`;
+      for (let k = 5; k <= 7; k++) d += `M${f(T(k, dx, dy))}L${f(B(k - 1, dx, dy))}`;
+      return d;
+    };
+    const h = ht(sx + sl / 2);
+    let brace = "";
+    for (const k of [2, 4, 6]) brace += `M${f(T(k, 0, 0))}L${f(T(k, .16, -.2))}`;
+    far += `<path d="${truss(.16, -.2)}${brace}" stroke-width="${Math.max(.55, h * .018).toFixed(2)}"/>`;
+    near += `<path d="${truss(0, 0)}" stroke-width="${Math.max(.9, h * .034).toFixed(2)}"/>`;
+  }
+  for (let s = 0, px = X0, sl = 238; s <= 6; s++, px += sl, sl *= .72) {
+    const h = ht(px), w = h * .14, top = base(px), bot = top + h * .78;
+    piers += `<rect x="${(px - w / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${w.toFixed(1)}" height="${(bot - top).toFixed(1)}"/>`;
+    for (let r = 1; r <= 3; r++) piers += `<rect x="${(px - w * (1.1 - r * .22)).toFixed(1)}" y="${(bot + r * h * .05).toFixed(1)}" width="${(w * (2.2 - r * .44)).toFixed(1)}" height="${(h * .016 + .5).toFixed(2)}"/>`;
+  }
+  const deck = [[X0, base(X0)], [X1, base(X1)], [X1, base(X1) + ht(X1) * .08], [X0, base(X0) + ht(X0) * .08]].map(f).join(" ");
+
+  return `<svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <defs>${scr("s10", .1)}${scr("s30", .3)}${scr("s55", .55)}</defs>
+    <circle class="sun" cx="182" cy="178" r="56"/>
+    <path fill="url(#s10)" d="M0 232C60 222 120 213 190 218C250 222 300 207 360 213C400 217 432 229 470 240L470 272L0 272Z"/>
+    <path fill="url(#s30)" d="M296 270C360 240 460 176 560 142C600 129 630 124 655 126C672 128 684 142 696 162C712 190 735 230 772 256L800 262L800 272L296 272Z"/>
+    <path fill="url(#s55)" d="M588 135C620 126 645 124 660 128C674 131 686 146 695 164L688 169C676 151 664 141 650 140C630 139 610 142 590 147Z"/>
+    <path fill="url(#s55)" d="M250 269C300 262 340 267 380 262S470 265 520 260S640 263 700 258S770 263 800 260L800 273L250 273Z"/>
+    <g>${water}</g>
+    <g fill="none" stroke="#000" stroke-linejoin="round">${far}</g>
+    <g>${piers}</g>
+    <polygon points="${deck}"/>
+    <g fill="none" stroke="#000" stroke-linejoin="round" stroke-linecap="round">${near}</g>
+    <path d="M0 420L0 378C40 373 92 385 150 404C174 412 190 417 202 420Z"/>
+  </svg>`;
+}
+
 /* ---------- Pagination ---------- */
 
-let pages = [], cur = null, COLS = 2;
+let pages = [], cur = null, COLS = 2, STACK = 0;
 const book = document.getElementById("book");
 
 function newPage(kind, topic) {
-  const p = el("div", "page " + kind);
-  p.innerHTML = `<div class="guide"><span class="gl"></span><span class="gc"></span><span class="gr"></span></div>
-    <div class="body"></div><div class="folio"><span class="num"></span><span>Hamilton County Help Book</span></div>
+  const paper = kind === "cover" ? "cover" : kind === "topic" ? "yellow" : "white";
+  const p = el("div", `page ${kind} ${paper}`);
+  p.innerHTML = `<div class="hd"><span class="num"></span><span class="gw"></span><span class="sec"></span></div>
+    <div class="body"></div><div class="tab" hidden></div>
     <button class="dog prev" aria-label="Previous page"></button><button class="dog next" aria-label="Next page"></button>`;
   book.appendChild(p);
   cur = {el: p, body: p.querySelector(".body"), kind, topic, ads: null, cols: null, ci: 0};
@@ -350,23 +507,37 @@ function addEntry(node, topic, kind = "topic") {
 
 function entryNode(l, slug) {
   const has = l.ad && l.ad.tier !== "bold" && l.ad.topic === slug;
-  const n = el("div", `entry${has ? " has-ad" : ""}${l.ad && l.ad.tier === "bold" && l.ad.topic === slug ? " tier-bold" : ""}`);
+  const bold = l.ad && l.ad.tier === "bold" && l.ad.topic === slug;
+  const n = el("div", `entry${has ? " has-ad" : ""}${bold ? " tier-bold" : ""}`);
   n.id = `L-${slug}-${l.id}`;
   const sub = [];
-  if (l.hours) sub.push(`Open ${esc(l.hours)}`);
+  if (l.hours) sub.push(`<i>Open ${esc(l.hours)}.</i>`);
   if (l.serves) sub.push(`For ${esc(l.serves)}`);
   n.innerHTML = `<div class="nm">${esc(l.name)}</div>
     <div class="ln"><span class="addr">${esc(l.address || "Call for location")}</span><span class="dots"></span><span class="tel">${tel(l.phones[0])}</span></div>
-    ${sub.length ? `<div class="sub">${sub.join(". ")}</div>` : ""}
+    ${sub.length ? `<div class="sub">${sub.join(" ")}</div>` : ""}
     ${l.offers ? `<div class="sub">${esc(l.offers)}</div>` : ""}
     ${has ? `<div class="see" data-ad="${l.id}">See our ad, page <a href="#">?</a></div>` : ""}`;
   return n;
 }
 
-const STYLES = ["s-band", "s-frame", "s-split", "s-plain"];
-function adNode(l, k) {
+function burst() {
+  const pts = [];
+  for (let i = 0; i < 36; i++) {
+    const r = i % 2 ? 39 : 50, a = Math.PI * i / 18;
+    pts.push(`${(r * Math.sin(a)).toFixed(1)},${(-r * Math.cos(a)).toFixed(1)}`);
+  }
+  return `<svg class="burst" viewBox="-52 -52 104 104" aria-hidden="true"><polygon points="${pts.join(" ")}"/>
+    <text y="-13" font-size="13">OPEN</text><text y="15" font-size="30">24</text><text y="29" font-size="12">HOURS</text></svg>`;
+}
+
+const AD_STYLES = ["a-franklin", "a-reverse", "a-slab", "a-tall", "a-round"];
+function adNode(l, k, slug) {
   const t = l.ad.tier;
-  const n = el("div", `ad t-${t} ${STYLES[k % STYLES.length]}`);
+  const style = AD_STYLES[(k + slug.length) % AD_STYLES.length];
+  const red = (num(l.id) + k) % 3 === 0;
+  const allDay = t !== "column" && /24\s*\/\s*7|24[- ]hour|24 hrs?/i.test(`${l.hours} ${l.offers} ${l.serves}`);
+  const n = el("div", `ad t-${t} ${style}${red ? " red" : ""}${allDay ? " has-burst" : ""}`);
   n.id = `ad-${l.id}`;
   const bullets = l.bullets.slice(0, t === "half" ? 6 : t === "quarter" ? 4 : 2);
   const tag = l.serves && l.serves.length < 70 ? l.serves : "";
@@ -375,8 +546,9 @@ function adNode(l, k) {
   n.innerHTML = `<div class="ad-hd">${esc(l.name)}</div><div class="ad-body">
     ${tag && t !== "column" ? `<div class="ad-tag">${esc(tag)}</div>` : ""}
     ${bullets.length ? `<ul>${bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
-    <div class="ad-tel">${tel(l.phones[0])}</div>
+    <div class="ad-tel">${HANDSET}${tel(l.phones[0])}</div>
     ${foot && t !== "column" ? `<div class="ad-ft">${foot}</div>` : ""}</div>
+    ${allDay ? burst() : ""}
     ${l.ad.sample ? `<span class="ad-sample">Sample ad</span>` : ""}`;
   return n;
 }
@@ -386,25 +558,31 @@ function build() {
 
   // Cover
   newPage("cover");
-  cur.el.querySelector(".guide").remove();
-  cur.body.innerHTML = `<div><h1>Hamilton<br>County<br>Help<br>Book</h1>
-      <div class="ed">Free and low-cost help, from food to rent to a ride to the doctor.</div></div>
-    <div class="stamp">Draft, ${esc(BOOK.built)}. Not checked yet. Don't hand it out.</div>
-    <div class="inside"><h3>Inside</h3>
-      <a class="dotrow" data-go="front"><span>Right now: emergency numbers</span><span class="dots"></span><b data-pg="front"></b></a>
-      <a class="dotrow" data-go="contents"><span>Contents</span><span class="dots"></span><b data-pg="contents"></b></a>
-      <a class="dotrow" data-go="index"><span>A to Z, every place</span><span class="dots"></span><b data-pg="index"></b></a>
-      <a class="dotrow" data-go="advertise"><span>Get a bigger listing</span><span class="dots"></span><b data-pg="advertise"></b></a></div>`;
+  cur.el.querySelector(".hd").remove();
+  cur.body.innerHTML = `<div class="cv">
+    <div class="cv-top"><h1><span>Hamilton County</span>Help Book</h1>
+      <div class="cv-ed">Draft edition<br>${esc(new Date(BOOK.built + "T12:00").toLocaleDateString("en-US", {month: "long", day: "numeric", year: "numeric"}))}</div></div>
+    <div class="cv-art">${coverArt()}</div>
+    <div class="cv-areas">Free and low-cost help in Chattanooga, East Ridge, Red Bank, Hixson, Ooltewah,
+      Harrison, Soddy-Daisy, Sale Creek, Signal Mountain, Walden, Lookout Mountain and Collegedale</div>
+    <div class="cv-sos">
+      <a href="tel:911"><span>Emergency</span><b>911</b></a>
+      <a href="tel:988"><span>Crisis, call or text</span><b>988</b></a>
+      <a href="tel:211"><span>Any kind of help</span><b>211</b></a></div>
+    <div class="cv-in">
+      <a class="dotrow" data-go="index"><span>White pages, every place by name</span><span class="dots"></span><b data-pg="index"></b></a>
+      <a class="dotrow" data-go="contents"><span>Yellow pages, by what you need</span><span class="dots"></span><b data-pg="contents"></b></a></div>
+    <div class="cv-draft">Draft. Nothing in here has been checked yet. Please don't hand it out.</div></div>`;
 
   // Right now + how to use
   newPage("front"); cur.topic = "front";
-  cur.body.innerHTML = `<div class="sos"><h2>Right now</h2>
+  cur.body.innerHTML = `<div class="sos"><h2>Call right now</h2>
       <div class="dotrow">Emergency<span class="dots"></span><b><a href="tel:911">911</a></b></div>
       <div class="dotrow">Suicide and crisis, call or text<span class="dots"></span><b><a href="tel:988">988</a></b></div>
       <div class="dotrow">Any kind of help, 24 hours<span class="dots"></span><b><a href="tel:211">211</a></b></div>
       <div class="dotrow">Abuse or assault hotline<span class="dots"></span><b><a href="tel:4237552700">(423) 755-2700</a></b></div></div>
     <div class="howto"><h2>How to use this book</h2><ol>
-      <li>Find your topic in the Contents, or look up a name in the A to Z pages at the back.</li>
+      <li>Look up a place by name in the white pages, or find what you need by topic in the yellow pages.</li>
       <li>Call before you go. Ask if they are open and if they can help you this week.</li>
       <li>Ask what to bring. Many places want a photo ID and something with your address on it.</li>
       <li>If one place can't help, ask who can. Then try the next number in the same topic.</li></ol></div>`;
@@ -414,38 +592,39 @@ function build() {
   const row = (go, label) => el("div", "contents",
     `<a class="dotrow" data-go="${go}"><span>${esc(label)}</span><span class="dots"></span><b data-pg="${go}"></b></a>`);
   addFull(el("div", "contents", "<h2>Contents</h2>"), "contents");
-  addFull(row("front", "Right now: emergency numbers"), "contents");
+  addFull(row("front", "Call right now"), "contents");
+  addFull(row("index", "White pages, every place by name"), "contents");
+  addFull(el("div", "contents", "<h3>Yellow pages</h3>"), "contents");
   for (const [s, t] of TOPICS) addFull(row(`t-${s}`, t), "contents");
-  addFull(row("index", "A to Z, every place"), "contents");
+  addFull(el("div", "contents", "<h3>In the back</h3>"), "contents");
   addFull(row("advertise", "Get a bigger listing"), "contents");
   addFull(row("add", "Add a place or fix a number"), "contents");
 
-  // Topics: opener, ads biggest first, then A to Z listings
+  // White pages: every place by name
+  newPage("index"); cur.topic = "index";
+  addFull(el("div", "th", `<h2>White pages</h2><p>Every place in this book by name. To find help by what you need, use the yellow pages.</p>`), "index", "index");
+  let letter = "";
+  for (const l of [...READY].sort(byName)) {
+    const L1 = l.name[0].toUpperCase();
+    if (L1 !== letter) { letter = L1; addEntry(el("div", "wl-h", esc(letter)), "index", "index"); }
+    const addr = shortAddr(l.address);
+    addEntry(el("div", "wl", `<span class="t"><b>${esc(l.name)}</b>${addr ? " " + esc(addr) : ""}</span><span class="dots"></span><span class="tel">${tel(l.phones[0])}</span>`), "index", "index");
+  }
+
+  // Yellow pages: opener, ads biggest first, then A to Z listings
   const order = {half: 0, quarter: 1, column: 2};
   for (const [slug, title] of TOPICS) {
     const here = READY.filter(l => l.topics.includes(slug)).sort(byName);
-    newPage("topic", slug); cur.start = true;
+    newPage("topic", slug);
     const also = seeAlso(slug).filter(t => TOPICS.some(([s]) => s === t));
     addFull(el("div", "th", `<h2>${esc(title)}</h2>${also.length ? `<div class="xref">See also ${also.map(t =>
       `<a href="#" data-go="t-${t}">${esc(TITLE[t])}</a>`).join(", ")}</div>` : ""}`), "topic", slug);
     const ads = here.filter(l => l.ad && l.ad.topic === slug && l.ad.tier in order)
                     .sort((a, b) => order[a.ad.tier] - order[b.ad.tier] || byName(a, b));
-    ads.forEach((l, k) => addAd(adNode(l, k), slug));
+    ads.forEach((l, k) => addAd(adNode(l, k, slug), slug));
     for (const l of here) addEntry(entryNode(l, slug), slug);
     const waiting = LEADS.filter(l => l.topics.includes(slug)).length;
     if (waiting) addEntry(el("div", "waiting", `${waiting} more places in this topic are waiting to be checked.`), slug);
-  }
-
-  // A to Z
-  newPage("index"); cur.topic = "index";
-  addFull(el("div", "th", "<h2>A to Z</h2>"), "index", "index");
-  let letter = "";
-  for (const l of [...READY].sort(byName)) {
-    const L1 = l.name[0].toUpperCase();
-    if (L1 !== letter) { letter = L1; addEntry(el("div", "ix-h", esc(letter)), "index", "index"); }
-    const a = el("a", "ix", `<span>${esc(l.name)}</span><span class="dots"></span><b data-ref="L-${l.topics[0]}-${l.id}"></b>`);
-    a.href = "#"; a.dataset.goEntry = `L-${l.topics[0]}-${l.id}`;
-    addEntry(a, "index", "index");
   }
 
   // Advertise
@@ -473,35 +652,86 @@ function build() {
   finish();
 }
 
-/* ---------- After layout: numbers, guide words, links ---------- */
+/* ---------- After layout: numbers, guide words, tabs, links ---------- */
 
-const pageOf = {};
+const pageOf = {}, range = {};
+const guide = n => n.split("(")[0].split(/[\s,]+/).filter(Boolean).slice(0, 2).join(" ");
 function finish() {
+  const fs = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--fs"));
+  const ph = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ph"));
+  const inset = fs * 3.2, slot = (ph - 2 * inset) / SECT.length;
   pages.forEach((p, i) => {
     p.n = i + 1;
-    p.el.querySelector(".num").textContent = i ? p.n : "";
-    if (i === 0) p.el.querySelector(".folio").style.visibility = "hidden";
+    p.el.classList.add(p.n % 2 ? "recto" : "verso");
+    if (p.n === pages.length) p.el.classList.add("last");
+    p.el.style.backgroundPosition = `${(i * 97) % 260}px ${(i * 53) % 260}px, ${(i * 131) % 420}px ${(i * 71) % 420}px, ${(i * 211) % 600}px ${(i * 89) % 600}px`;
     const key = p.kind === "topic" ? `t-${p.topic}` : p.kind;
     if (!(key in pageOf)) pageOf[key] = p.n;
+    range[key] = [range[key]?.[0] ?? p.n, p.n];
     p.el.querySelectorAll("[id]").forEach(e => pageOf[e.id] = p.n);
-    const g = p.el.querySelector(".guide");
-    if (!g) return;
-    const names = [...p.el.querySelectorAll(".entry .nm, .ix span:first-child")].map(e => e.textContent);
-    g.querySelector(".gc").textContent = p.kind === "topic" ? TITLE[p.topic]
-      : {index: "A to Z", contents: "Contents", front: "Right now", advertise: "Advertising", add: "Add or fix"}[p.kind] || "";
-    if (names.length) {
-      g.querySelector(".gl").textContent = names[0];
-      g.querySelector(".gr").textContent = names[names.length - 1];
+    const h = p.el.querySelector(".hd");
+    if (!h) return;
+    h.querySelector(".num").textContent = p.n;
+    h.querySelector(".sec").textContent = p.kind === "topic" ? TITLE[p.topic]
+      : {index: "White pages", contents: "Contents", front: "Call right now", advertise: "Advertising", add: "Add or fix"}[p.kind] || "";
+    const names = [...p.el.querySelectorAll(".entry .nm, .wl b")].map(e => e.textContent);
+    if (names.length) h.querySelector(".gw").textContent =
+      names.length > 1 ? `${guide(names[0])}–${guide(names[names.length - 1])}` : guide(names[0]);
+    if (key in SLOT) {
+      const tab = p.el.querySelector(".tab");
+      tab.hidden = false; tab.textContent = SECT[SLOT[key]][1];
+      const c = inset + (SLOT[key] + .5) * slot, th = tab.offsetHeight;
+      tab.style.top = Math.max(inset * .5, Math.min(ph - inset * .5 - th, c - th / 2)) + "px";
     }
   });
   book.querySelectorAll("[data-pg]").forEach(b => b.textContent = pageOf[b.dataset.pg] ?? "");
-  book.querySelectorAll("[data-ref]").forEach(b => b.textContent = pageOf[b.dataset.ref] ?? "");
   book.querySelectorAll(".see").forEach(s => {
     const n = pageOf[`ad-${s.dataset.ad}`];
     const a = s.querySelector("a"); a.textContent = n; a.dataset.goPage = n;
   });
-  buildThumbs();
+  const L = el("div", "stack L"), R = el("div", "stack R");
+  L.setAttribute("aria-hidden", "true"); R.setAttribute("aria-hidden", "true");
+  book.append(L, R);
+  book.dataset.inset = inset; book.dataset.slot = slot;
   book.className = "";
+}
+
+// The page printed on the other side of this leaf.
+function ghost(p) {
+  if (PRINT || p.ghosted) return;
+  p.ghosted = true;
+  const b = pages[(p.n % 2 ? p.n + 1 : p.n - 1) - 1];
+  if (!b || b.kind === "cover" || p.kind === "cover") return;
+  const g = el("div", "ghost " + [...b.el.classList].filter(c => !["page", "on", "turn"].includes(c)).join(" "));
+  g.setAttribute("aria-hidden", "true");
+  for (const c of b.el.children) if (!c.matches(".dog, .ghost")) g.appendChild(c.cloneNode(true));
+  g.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
+  g.querySelectorAll("a, button").forEach(e => e.setAttribute("tabindex", "-1"));
+  p.el.appendChild(g);
+}
+
+// Fore-edges of the pages under the open spread, with each section's bleed tab showing.
+function paintStack(box, a, b) {
+  const n = Math.max(0, b - a + 1), w = Math.round(STACK * n / pages.length);
+  box.style.width = w + "px"; box.innerHTML = "";
+  if (!n || !w) { box.style.background = "none"; return; }
+  const edge = {cover: "#E2C537", yellow: "#E4C845", white: "#DCD9CD"};
+  const stops = [];
+  for (let p = a; p <= b; p++) {
+    const k = pages[p - 1].el.classList.contains("yellow") ? "yellow" : pages[p - 1].kind === "cover" ? "cover" : "white";
+    stops.push(`${edge[k]} ${((p - a) / n * 100).toFixed(2)}% ${((p - a + 1) / n * 100).toFixed(2)}%`);
+  }
+  box.style.background = `repeating-linear-gradient(90deg, rgba(60,40,0,.22) 0 .6px, transparent .6px 1.8px), linear-gradient(90deg, ${stops.join(", ")})`;
+  const inset = +book.dataset.inset, slot = +book.dataset.slot;
+  for (const [key, title] of SECT) {
+    const r = range[key];
+    if (!r || r[1] < a || r[0] > b) continue;
+    const x0 = (Math.max(r[0], a) - a) / n, x1 = (Math.min(r[1], b) - a + 1) / n;
+    const m = el("a", "mk"); m.href = "#"; m.dataset.go = key; m.title = title;
+    Object.assign(m.style, {left: (x0 * 100) + "%", width: `max(2px, ${((x1 - x0) * 100).toFixed(2)}%)`,
+      top: (inset + SLOT[key] * slot + slot * .08) + "px", height: (slot * .84) + "px"});
+    box.appendChild(m);
+  }
 }
 
 /* ---------- Navigation ---------- */
@@ -520,16 +750,18 @@ function show(n, dir = 0, flashId) {
   n = Math.max(1, Math.min(pages.length, n));
   at = n;
   const vis = visible(n);
-  pages.forEach(p => { p.el.classList.remove("on", "turn", "left"); });
-  vis.forEach((v, i) => {
-    const e = pages[v - 1].el;
+  pages.forEach(p => p.el.classList.remove("on", "turn"));
+  vis.forEach(v => {
+    const p = pages[v - 1], e = p.el;
+    ghost(p);
     e.classList.add("on");
-    if (SPREAD && vis.length === 2 && i === 0) e.classList.add("left");
     if (dir) { e.style.setProperty("--dir", (dir > 0 ? 12 : -12) + "px"); void e.offsetWidth; e.classList.add("turn"); }
   });
+  if (SPREAD) {
+    paintStack(book.querySelector(".stack.L"), 1, vis[0] - 1);
+    paintStack(book.querySelector(".stack.R"), vis[vis.length - 1] + 1, pages.length);
+  }
   pg.textContent = vis.length === 2 ? `${vis[0]}–${vis[1]} of ${pages.length}` : `${n} of ${pages.length}`;
-  const topic = pages[n - 1].kind === "topic" ? pages[n - 1].topic : pages[n - 1].kind;
-  document.querySelectorAll("#thumbs a").forEach(a => a.classList.toggle("on", a.dataset.go === `t-${topic}` || a.dataset.go === topic));
   if (location.hash !== `#p${n}`) history.replaceState(null, "", `#p${n}`);
   if (flashId) { const e = document.getElementById(flashId); if (e) { e.classList.remove("flash"); void e.offsetWidth; e.classList.add("flash"); } }
 }
@@ -539,14 +771,6 @@ const step = d => {
   const vis = visible(at);
   go(d > 0 ? vis[vis.length - 1] + 1 : (vis[0] === 2 ? 1 : vis[0] - 2));
 };
-
-function buildThumbs() {
-  const nav = el("nav"); nav.id = "thumbs"; nav.setAttribute("aria-label", "Topics");
-  nav.innerHTML = `<a href="#" data-go="contents">Contents</a>` +
-    TOPICS.map(([s, t]) => `<a href="#" data-go="t-${s}">${esc(t)}</a>`).join("") +
-    `<a href="#" data-go="index">A to Z</a>`;
-  book.appendChild(nav);
-}
 
 document.addEventListener("click", e => {
   const d = e.target.closest(".dog");
@@ -603,33 +827,31 @@ function size() {
   const root = document.documentElement.style;
   let pw, ph, fs;
   if (PRINT) {
-    pw = 816; ph = 1056; fs = 12.5; COLS = 2; SPREAD = false;
+    pw = 816; ph = 1056; fs = 12.5; COLS = 2; SPREAD = false; STACK = 0;
     document.body.className = "print";
   } else {
     const W = innerWidth, H = innerHeight - 52;
     const phone = W < 760;
     document.body.className = phone ? "one" : "";
     if (phone) {
-      pw = W; ph = H; fs = 15; COLS = 1; SPREAD = false;
+      pw = W; ph = H; fs = 15; COLS = 1; SPREAD = false; STACK = 0;
     } else {
-      ph = Math.min(H - 24, 1150); pw = Math.round(ph * 8.5 / 11);
-      const thumbs = 160, arrows = 40;
-      SPREAD = 2 * pw + thumbs + arrows <= W;
-      if (!SPREAD && pw + thumbs + arrows > W) { pw = W - thumbs - arrows; ph = Math.round(pw * 11 / 8.5); }
-      fs = Math.max(11, ph / 66); COLS = 2;
+      const room = 2 * 26 + 48;
+      ph = Math.min(H - 30, 1150); pw = Math.round(ph * 8.5 / 11);
+      SPREAD = 2 * pw + room <= W;
+      if (!SPREAD && pw + room > W) { pw = W - room; ph = Math.round(pw * 11 / 8.5); }
+      fs = Math.max(11, ph / 64); COLS = 2; STACK = SPREAD ? 26 : 0;
     }
   }
   root.setProperty("--pw", pw + "px"); root.setProperty("--ph", ph + "px");
   root.setProperty("--fs", fs + "px"); root.setProperty("--cols", COLS);
   root.setProperty("--bh", (ph - fs * 6.5) + "px");
   document.getElementById("stage").classList.toggle("spread", SPREAD);
-  book.classList.toggle("spread", SPREAD);
 }
 
 function render() {
   const keep = pages.length ? pages[at - 1].el.querySelector("[id]")?.id : null;
   size(); build();
-  book.classList.toggle("spread", SPREAD);
   const fromHash = +((location.hash.match(/^#p(\d+)$/) || [])[1] || 0);
   if (PRINT) { pages.forEach(p => p.el.classList.add("on")); return; }
   show(keep && pageOf[keep] ? pageOf[keep] : (fromHash || 1));
