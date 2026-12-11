@@ -264,26 +264,37 @@
   .t-column.a-round .ad-tel { font-size: min(1.3em, 8cqi); }
   .a-round.red .ad-tel { background: var(--red); }
 
-  /* Cover */
-  .cv { display: flex; flex-direction: column; height: 100%; }
-  .cv-top {
-    background: #000; color: var(--cover); padding: 1.3em 1.7em 1.1em calc(1.7em + 2%);
-    display: flex; justify-content: space-between; align-items: flex-end; gap: 1em;
-  }
-  .cv-top h1 { margin: 0; font: 900 calc(var(--pw) * .135)/.84 var(--frank); letter-spacing: -.025em; }
-  .cv-top h1 span { display: block; font-size: .36em; letter-spacing: -.01em; margin-bottom: .14em; }
-  .cv-ed { text-align: right; font-weight: 600; font-size: 1.1em; line-height: 1.3; }
+  /* Cover: the drawing runs full bleed; its black foreground runs into the panel. */
+  .cv { position: relative; display: flex; flex-direction: column; height: 100%; }
   .cv-art { flex: 1; min-height: 0; position: relative; }
   .cv-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .cv-art .sun { fill: var(--red); }
-  .cv-areas { border-top: 3px solid #000; padding: .55em 1.7em .6em calc(1.7em + 2%); font-weight: 600; font-size: 1.05em; line-height: 1.35; }
-  .cv-sos { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5em; padding: 0 1.7em .7em calc(1.7em + 2%); }
-  .cv-sos a { background: #000; color: var(--cover); padding: .4em .6em .45em; text-decoration: none; }
+  .cv-art .sun, .cv-art .red-ink { fill: var(--red); }
+  .cv-art .ko, .cv-art .win { fill: var(--cover); }
+  .cv-art path.dt { fill: none; stroke: #000; stroke-linecap: round; }
+  .cv-art path.dt.red-ink { stroke: var(--red); }
+  .cv-head { position: absolute; top: 0; left: 0; right: 0; z-index: 1; padding: 1.4em 1.7em 0 calc(1.7em + 2%); }
+  .cv-head h1 { margin: 0; color: var(--cover); font: 900 calc(var(--pw) * .158)/.82 var(--frank); letter-spacing: -.035em; }
+  .cv-head h1 span { display: block; font-size: .3em; letter-spacing: -.01em; margin: 0 0 .14em .04em; }
+  .cv-panel { background: #000; color: var(--cover); padding: .1em 1.7em 0 calc(1.7em + 2%); }
+  .cv-areas { font-weight: 600; font-size: 1.02em; line-height: 1.3; padding: .2em 0 .6em; }
+  .cv-sos { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--cover); padding-top: .45em; }
+  .cv-sos a { text-decoration: none; padding: .05em .8em .55em; border-left: 1px solid var(--cover); }
+  .cv-sos a:first-child { border-left: 0; padding-left: 0; }
   .cv-sos span { display: block; font-weight: 600; font-size: .95em; line-height: 1.2; }
-  .cv-sos b { display: block; font: 900 2.5em/1 var(--frank); }
-  .cv-in { padding: 0 1.7em .3em calc(1.7em + 2%); font-size: 1.15em; }
+  .cv-sos b { display: block; font: 900 2.7em/1 var(--frank); }
+  .cv-in { border-top: 1px solid var(--cover); padding: .5em 0 .6em; font-size: 1.12em; }
   .cv-in a { text-decoration: none; }
-  .cv-draft { padding: .2em 1.7em 1em calc(1.7em + 2%); color: var(--red); font-weight: 800; font-size: 1.05em; }
+  .cv-in .dots { background-image: radial-gradient(circle, var(--cover) .055em, transparent .075em); }
+  .cv-areas .short { display: none; }
+  .one .cv-areas .long { display: none; }
+  .one .cv-areas .short { display: inline; }
+  .one .cv-head h1 { font-size: min(calc(var(--pw) * .158), calc(var(--ph) * .085)); }
+  @media (max-height: 700px) { .one .cv-sos b { font-size: 2.1em; } .one .cv-in { font-size: 1em; } }
+  @media (max-height: 620px) { .one .cv-in { display: none; } }
+  .cv-draft .short { display: none; }
+  .one .cv-draft .long { display: none; }
+  .one .cv-draft .short { display: inline; }
+  .cv-draft { background: var(--red); color: var(--cover); padding: .45em calc(var(--fs) * 3) .55em calc(1.7em + 2%); font-weight: 800; line-height: 1.25; }
   .dotrow { display: flex; gap: .4em; align-items: flex-end; }
   .dotrow b { font-weight: 800; }
 
@@ -324,8 +335,6 @@
   .page.last .dog.next { display: none; }
 
   /* Phone */
-  .one .cv-top { flex-direction: column; align-items: flex-start; gap: .5em; }
-  .one .cv-ed { text-align: left; }
   .one #bar { gap: 6px; padding: 0 8px; }
   .one #bar button { padding: 0 10px; }
   .one #q { width: 100%; }
@@ -343,6 +352,7 @@
   .print .page::after { display: none; }
   .print .body, .print .hd, .print .tab { text-shadow: none; }
   .print .burst text { fill: #fff; }
+  .print .cv-in .dots { background-image: radial-gradient(circle, #fff .055em, transparent .075em); }
   @media print { @page { size: letter; margin: 0; } }
 </style>
 </head>
@@ -400,34 +410,147 @@ function shortAddr(a) {
   return s.length > 46 ? s.slice(0, 44).replace(/\s+\S*$/, "") + "..." : s;
 }
 
-/* ---------- Cover art: two inks on cover stock, flat tint screens ---------- */
+/* ---------- Cover art: downtown from the North Shore at sundown, two inks ---------- */
 
-function coverArt() {
-  const scr = (id, pct, cell = 4.6) =>
-    `<pattern id="${id}" width="${cell}" height="${cell}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">` +
-    `<circle cx="${cell / 2}" cy="${cell / 2}" r="${Math.sqrt(pct * cell * cell / Math.PI).toFixed(2)}"/></pattern>`;
-  let seed = 11;
+// Value noise for forest texture and the jitter of hand-cut shapes.
+const hash2 = (x, y) => {
+  let h = Math.imul(x, 374761393) + Math.imul(y, 668265263) | 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+};
+const smooth = t => t * t * (3 - 2 * t);
+function vnoise(x, y) {
+  const xi = Math.floor(x), yi = Math.floor(y), xf = smooth(x - xi), yf = smooth(y - yi);
+  const a = hash2(xi, yi), b = hash2(xi + 1, yi), c = hash2(xi, yi + 1), d = hash2(xi + 1, yi + 1);
+  return a + (b - a) * xf + (c - a) * yf + (a - b - c + d) * xf * yf;
+}
+const fbm = (x, y) => .6 * vnoise(x, y) + .3 * vnoise(x * 2.1 + 7, y * 2.1) + .1 * vnoise(x * 4.3, y * 4.3 + 3);
+
+// Halftone: a rotated dot grid whose dot area follows cov(x, y), the way a printer's screen does.
+function halftone(cell, deg, box, cov) {
+  const [x0, y0, x1, y1] = box, a = deg * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
+  const R = Math.hypot(x1 - x0, y1 - y0) / 2 + cell, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  const out = [];
+  for (let v = -R; v <= R; v += cell) for (let u = -R; u <= R; u += cell) {
+    const x = cx + u * ca - v * sa, y = cy + u * sa + v * ca;
+    if (x < x0 || x > x1 || y < y0 || y > y1) continue;
+    const c = cov(x, y);
+    if (c > .008) out.push([x, y, cell * dotR(Math.min(c, 1))]);
+  }
+  return out;
+}
+
+// Dot radius (in cells) for a tone. Past 78% the dots touch, then grow until the paper is gone.
+const dotR = c => c <= .785 ? Math.sqrt(c / Math.PI) : .5 + (c - .785) / .215 * .26;
+
+// Dots as zero-length round-capped strokes, one path per size step. Small enough to redraw on resize.
+function dots(list, cls = "") {
+  if (!list.length) return "";
+  const top = Math.max(...list.map(d => d[2])), steps = 18, byStep = new Map();
+  for (const [x, y, r] of list) {
+    const k = Math.max(1, Math.round(r / top * steps));
+    byStep.set(k, (byStep.get(k) || "") + `M${x.toFixed(1)} ${y.toFixed(1)}h0`);
+  }
+  return [...byStep].map(([k, d]) => `<path class="dt ${cls}" stroke-width="${(2 * top * k / steps).toFixed(2)}" d="${d}"/>`).join("");
+}
+
+const CV = {W: 800, TOP: -400, H: 900, BANK: 612, SUN: [690, 376, 44]};
+let COVER_STATIC = null;
+
+function coverStatic() {
+  if (COVER_STATIC) return COVER_STATIC;
+  const {W, H, BANK, SUN} = CV;
+  let seed = 23;
   const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const f = ([a, b]) => `${a.toFixed(1)},${b.toFixed(1)}`;
+  const ctx = document.createElement("canvas").getContext("2d");
 
-  // River: short dashes, packed tighter toward the far bank.
-  let water = "";
-  for (let i = 0; i < 52; i++) {
-    const t = i / 51, y = 273 + 147 * t * t;
-    const w = 12 + rand() * 80 * (.35 + t), x = rand() * 860 - 30;
-    water += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${(.7 + 1.7 * t).toFixed(2)}"/>`;
+  // Lookout Mountain: a rounded nose with a rock bluff facing the city, the long top running off to the right.
+  let lookoutD = "M380 612C430 604 500 592 548 578C566 560 576 520 584 470C589 440 596 420 612 410C630 400 650 398 668 399";
+  for (let x = 676; x <= 830; x += 8) lookoutD += `L${x} ${(399 - (x - 668) * .04 + (vnoise(x / 30, 3) - .5) * 6).toFixed(1)}`;
+  lookoutD += "L830 612Z";
+  const ridgeD = "M-30 612L-30 552C50 540 140 530 220 536C290 541 345 556 400 570L430 612Z";
+  const lookout = new Path2D(lookoutD), ridge = new Path2D(ridgeD);
+  const inMtn = (x, y) => ctx.isPointInPath(lookout, x, y) || ctx.isPointInPath(ridge, x, y);
+
+  // Backlit mountain in a dark screen, darker on the bluff and toward its foot.
+  const mtn = halftone(6.4, 45, [370, 380, W, BANK], (x, y) => {
+    if (!ctx.isPointInPath(lookout, x, y)) return 0;
+    const bluff = x < 660 && y < 470 ? .12 * (1 - (x - 584) / 80) : 0;
+    return .62 + (fbm(x / 22, y / 22) - .5) * .32 + bluff + (y - 400) / 212 * .1;
+  });
+  const ridgeDots = halftone(6.4, 45, [-30, 525, 440, BANK], (x, y) =>
+    ctx.isPointInPath(ridge, x, y) ? .4 + (fbm(x / 28, y / 28) - .5) * .18 : 0);
+
+  // Tree line along the ridge top and rock ledges on the bluff.
+  let crest = "M612 412C630 402 650 400 668 401";
+  for (let x = 676; x <= 830; x += 3) crest += `L${x} ${(398 - (x - 668) * .04 + (vnoise(x / 30, 3) - .5) * 6 - vnoise(x / 5, 1) * 4).toFixed(1)}`;
+  crest += "L830 404L668 405C650 404 632 406 614 416Z";
+  let ledges = "";
+  for (let i = 0; i < 22; i++) {
+    const y = 420 + rand() * 60, x = 588 + (y - 420) * -.05 + rand() * 26;
+    ledges += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(5 + rand() * 14).toFixed(1)}" height="${(1 + rand() * 1.3).toFixed(1)}"/>`;
   }
 
-  // Walnut Street Bridge: six camelback through-truss spans shrinking toward the mountain.
-  const X0 = -60, X1 = 680;
-  const base = x => 388 - (x - X0) * (98 / (X1 - X0));
-  const ht = x => 104 - (x - X0) * (86 / (X1 - X0));
+  // Downtown: back row in a tint, front row solid with a few lit windows.
+  const back = [[430, 26, 548], [470, 24, 530], [512, 30, 516], [556, 22, 536], [592, 30, 552], [630, 26, 566]];
+  const front = [[404, 22, 566], [424, 18, 548], [441, 26, 508], [466, 13, 534], [478, 30, 458], [506, 19, 492],
+    [524, 15, 530], [538, 28, 474], [565, 17, 512], [581, 24, 538], [604, 19, 556], [622, 28, 574], [648, 18, 586]];
+  let backR = "", frontR = "", wins = "", reflect = "";
+  for (const [x, w, top] of back) backR += `<rect x="${x}" y="${top}" width="${w}" height="${BANK - top}"/>`;
+  for (const [x, w, top] of front) {
+    frontR += `<rect x="${x}" y="${top}" width="${w}" height="${BANK - top}"/>`;
+    for (let wy = top + 5; wy < BANK - 8; wy += 6.5)
+      for (let wx = x + 3; wx < x + w - 3; wx += 5)
+        if (rand() < .3) wins += `<rect x="${wx.toFixed(1)}" y="${wy.toFixed(1)}" width="2" height="2.6"/>`;
+    for (let k = 0; k < 6; k++) {
+      const ry = BANK + 6 + k * (5 + k * 1.6);
+      if (rand() < .75) reflect += `<rect x="${(x + rand() * w * .3).toFixed(1)}" y="${ry.toFixed(1)}" width="${(w * (.4 + rand() * .5)).toFixed(1)}" height="${(1.2 + k * .25).toFixed(1)}"/>`;
+    }
+  }
+  const tops = `<rect x="492" y="436" width="2" height="22"/><circle cx="493" cy="435" r="1.6"/>` +
+    `<rect x="541" y="466" width="22" height="8"/><rect x="545" y="459" width="14" height="7"/>`;
+  const aq = `<rect x="486" y="590" width="64" height="22"/>
+    <path class="ko" d="M483 592L518 556L553 592Z" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M492 592L518 565M501 592L518 574M510 592L518 583M544 592L518 565M535 592L518 574M526 592L518 583M518 556L518 592" stroke="#000" stroke-width=".9" fill="none"/>`;
+
+  // Far bank with trees east of downtown.
+  let bank = `M-10 ${BANK + 2}`;
+  for (let x = -10; x <= 400; x += 4) bank += `L${x} ${(BANK - 3 - vnoise(x / 8, 4) * 10).toFixed(1)}`;
+  bank += `L400 ${BANK - 2}L830 ${BANK - 2}L830 ${BANK + 4}L-10 ${BANK + 4}Z`;
+
+  // River: reflects the sky, so it darkens toward the viewer, with light and red glitter under the sun.
+  const water = halftone(7.5, 45, [-10, BANK + 3, 810, H], (x, y) => {
+    const t = (y - BANK) / (H - BANK);
+    const near = Math.abs(x - SUN[0]) < 24 + t * 90;
+    return (near ? .06 : .3) * t ** 1.3 * (.4 + 1.2 * vnoise(x / 70, y / 5));
+  });
+  let streaks = "", glitter = "";
+  for (let i = 0; i < 70; i++) {
+    const t = i / 69, y = BANK + 8 + 250 * t ** 1.6, w = 10 + rand() * 60 * (.3 + t), x = rand() * 860 - 30;
+    streaks += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${(.7 + 1.8 * t).toFixed(2)}"/>`;
+  }
+  for (let y = BANK + 5; y < 870; y += 4 + (y - BANK) * .035) {
+    const t = (y - BANK) / 258, spread = 12 + t * 85;
+    for (let k = 0; k < 2 + (t > .4); k++) {
+      const w = 5 + rand() * (12 + 26 * t), x = SUN[0] - spread + rand() * spread * 2 - w / 2;
+      glitter += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${(.9 + 1.9 * t).toFixed(2)}"/>`;
+    }
+  }
+
+  // Walnut Street Bridge: camelback through-trusses from the near shore to the downtown landing.
+  const X0 = -90, X1 = 470;
+  const base = x => 714 - (x - X0) * (110 / (X1 - X0));
+  const ht = x => 112 - (x - X0) * (95 / (X1 - X0));
   const g = k => .6 + .4 * Math.sin(Math.PI * (k - 1) / 6);
   let near = "", far = "", piers = "";
-  let x = X0, L = 238;
-  for (let s = 0; s < 6; s++, x += L, L *= .72) {
-    const sx = x, sl = L;
-    const P = k => { const px = sx + sl * k / 8; return [px, base(px), ht(px)]; };
+  const spans = [];
+  for (let s = 0, L = 168; s < 6; s++, L *= .74) spans.push(L);
+  const scale = (X1 - X0) / spans.reduce((a, L) => a + L, 0);
+  let sx = X0;
+  for (const L0 of spans) {
+    const sl = L0 * scale, x0 = sx;
+    const P = k => { const px = x0 + sl * k / 8; return [px, base(px), ht(px)]; };
     const B = (k, dx, dy) => { const [px, by, h] = P(k); return [px + dx * h, by + dy * h]; };
     const T = (k, dx, dy) => { const [px, by, h] = P(k); return [px + dx * h, by - h * g(k) + dy * h]; };
     const truss = (dx, dy) => {
@@ -439,32 +562,81 @@ function coverArt() {
       for (let k = 5; k <= 7; k++) d += `M${f(T(k, dx, dy))}L${f(B(k - 1, dx, dy))}`;
       return d;
     };
-    const h = ht(sx + sl / 2);
+    const h = ht(x0 + sl / 2);
     let brace = "";
     for (const k of [2, 4, 6]) brace += `M${f(T(k, 0, 0))}L${f(T(k, .16, -.2))}`;
-    far += `<path d="${truss(.16, -.2)}${brace}" stroke-width="${Math.max(.55, h * .018).toFixed(2)}"/>`;
-    near += `<path d="${truss(0, 0)}" stroke-width="${Math.max(.9, h * .034).toFixed(2)}"/>`;
+    far += `<path d="${truss(.16, -.2)}${brace}" stroke-width="${Math.max(.6, h * .02).toFixed(2)}"/>`;
+    near += `<path d="${truss(0, 0)}" stroke-width="${Math.max(1, h * .04).toFixed(2)}"/>`;
+    sx += sl;
   }
-  for (let s = 0, px = X0, sl = 238; s <= 6; s++, px += sl, sl *= .72) {
-    const h = ht(px), w = h * .14, top = base(px), bot = top + h * .78;
-    piers += `<rect x="${(px - w / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${w.toFixed(1)}" height="${(bot - top).toFixed(1)}"/>`;
-    for (let r = 1; r <= 3; r++) piers += `<rect x="${(px - w * (1.1 - r * .22)).toFixed(1)}" y="${(bot + r * h * .05).toFixed(1)}" width="${(w * (2.2 - r * .44)).toFixed(1)}" height="${(h * .016 + .5).toFixed(2)}"/>`;
+  sx = X0;
+  for (let s = 0; s <= spans.length; s++) {
+    const h = ht(sx), w = h * .15, top = base(sx), bot = Math.max(top + h * .7, BANK + 4);
+    piers += `<rect x="${(sx - w / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${w.toFixed(1)}" height="${(bot - top).toFixed(1)}"/>`;
+    if (s < spans.length) sx += spans[s] * scale;
   }
-  const deck = [[X0, base(X0)], [X1, base(X1)], [X1, base(X1) + ht(X1) * .08], [X0, base(X0) + ht(X0) * .08]].map(f).join(" ");
+  const deck = [[X0, base(X0)], [X1, base(X1)], [X1, base(X1) + ht(X1) * .09], [X0, base(X0) + ht(X0) * .09]].map(f).join(" ");
 
-  return `<svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-    <defs>${scr("s10", .1)}${scr("s30", .3)}${scr("s55", .55)}</defs>
-    <circle class="sun" cx="182" cy="178" r="56"/>
-    <path fill="url(#s10)" d="M0 232C60 222 120 213 190 218C250 222 300 207 360 213C400 217 432 229 470 240L470 272L0 272Z"/>
-    <path fill="url(#s30)" d="M296 270C360 240 460 176 560 142C600 129 630 124 655 126C672 128 684 142 696 162C712 190 735 230 772 256L800 262L800 272L296 272Z"/>
-    <path fill="url(#s55)" d="M588 135C620 126 645 124 660 128C674 131 686 146 695 164L688 169C676 151 664 141 650 140C630 139 610 142 590 147Z"/>
-    <path fill="url(#s55)" d="M250 269C300 262 340 267 380 262S470 265 520 260S640 263 700 258S770 263 800 260L800 273L250 273Z"/>
-    <g>${water}</g>
+  // Near shore: leafy canopy under the bridge on the left, a smaller clump at the right edge.
+  const leaves = [];
+  const canopy = (xa, xb, topAt, rMin, rMax) => {
+    for (let x = xa; x <= xb; x += 3.2) {
+      const top = topAt(x) + (fbm(x / 26, 5) - .5) * 34;
+      leaves.push([x, top, rMin + rand() * (rMax - rMin)]);
+      if (rand() < .5) leaves.push([x + rand() * 4, top - rand() * 5, rMin * .6 + rand() * 3]);
+    }
+  };
+  const leftTop = x => 744 + 74 * (Math.max(0, x + 30) / 390) ** 1.5;
+  const rightTop = x => 840 - (x - 700) * .25;
+  canopy(-30, 360, leftTop, 4, 9);
+  canopy(700, 820, rightTop, 4, 8);
+  let shore = `M-10 ${H}L-10 ${leftTop(-10) + 6}`;
+  for (let x = -10; x <= 360; x += 8) shore += `L${x} ${(leftTop(x) + 8 + (fbm(x / 26, 5) - .5) * 30).toFixed(1)}`;
+  for (let x = 368; x <= 700; x += 8) shore += `L${x} ${(872 - (x - 368) * .02 + (vnoise(x / 40, 6) - .5) * 8).toFixed(1)}`;
+  for (let x = 700; x <= 830; x += 8) shore += `L${x} ${(rightTop(x) + 8 + (fbm(x / 26, 5) - .5) * 30).toFixed(1)}`;
+  shore += `L830 ${H}Z`;
+
+  COVER_STATIC = {inMtn, scene: `
+    ${dots(ridgeDots)}
+    ${dots(mtn)}
+    <path d="${crest}"/>
+    <g>${ledges}</g>
+    <g fill="url(#bk65)">${backR}</g>
+    <g>${frontR}${tops}</g>
+    <g class="win">${wins}</g>
+    ${aq}
+    <path d="${bank}"/>
+    ${dots(water)}
+    <g>${streaks}${reflect}</g>
+    <g class="ko">${glitter}</g>
+    <g class="red-ink" transform="translate(3 1.5)">${glitter}</g>
     <g fill="none" stroke="#000" stroke-linejoin="round">${far}</g>
     <g>${piers}</g>
     <polygon points="${deck}"/>
     <g fill="none" stroke="#000" stroke-linejoin="round" stroke-linecap="round">${near}</g>
-    <path d="M0 420L0 378C40 373 92 385 150 404C174 412 190 417 202 420Z"/>
+    ${dots(leaves)}
+    <path d="${shore}"/>`};
+  return COVER_STATIC;
+}
+
+// The sky depends on where the title ends, so it stays dark behind the title at every page size.
+function coverArt(yT) {
+  const {W, TOP, H, BANK, SUN} = CV, st = coverStatic();
+  const yD = Math.min(yT, 380), LIGHT = Math.max(yD + 120, 440);
+  const skyCov = y => y < yD ? 1 : (1 - smooth(Math.min(1, (y - yD) / (LIGHT - yD)))) ** 1.6;
+  const sky = halftone(7.6, 45, [0, Math.max(TOP, yD - 12), W, BANK], (x, y) => st.inMtn(x, y) ? 0 : skyCov(y));
+  const glow = halftone(7.6, 15, [380, yD + 30, W, BANK], (x, y) => {
+    if (st.inMtn(x, y)) return 0;
+    const d2 = (x - SUN[0]) ** 2 + ((y - SUN[1]) * 1.3) ** 2;
+    return .7 * Math.exp(-d2 / 140 ** 2) + .25 * Math.exp(-(((BANK - 40 - y) / 60) ** 2)) * Math.exp(-(((x - SUN[0]) / 320) ** 2));
+  });
+  return `<svg viewBox="0 ${TOP} ${W} ${H - TOP}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><pattern id="bk65" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="2" cy="2" r="1.8"/></pattern></defs>
+    <rect x="-10" y="${TOP}" width="${W + 20}" height="${yD - TOP}"/>
+    ${dots(glow, "red-ink")}
+    ${dots(sky)}
+    <circle class="sun" cx="${SUN[0]}" cy="${SUN[1]}" r="${SUN[2]}"/>
+    ${st.scene}
   </svg>`;
 }
 
@@ -584,20 +756,27 @@ function build() {
   // Cover
   newPage("cover");
   cur.el.querySelector(".hd").remove();
+  const edition = new Date(BOOK.built + "T12:00").toLocaleDateString("en-US", {month: "long", day: "numeric", year: "numeric"});
   cur.body.innerHTML = `<div class="cv">
-    <div class="cv-top"><h1><span>Hamilton County</span>Help Book</h1>
-      <div class="cv-ed">Draft edition<br>${esc(new Date(BOOK.built + "T12:00").toLocaleDateString("en-US", {month: "long", day: "numeric", year: "numeric"}))}</div></div>
-    <div class="cv-art">${coverArt()}</div>
-    <div class="cv-areas">Free and low-cost help in Chattanooga, East Ridge, Red Bank, Hixson, Ooltewah,
-      Harrison, Soddy-Daisy, Sale Creek, Signal Mountain, Walden, Lookout Mountain and Collegedale</div>
-    <div class="cv-sos">
-      <a href="tel:911"><span>Emergency</span><b>911</b></a>
-      <a href="tel:988"><span>Crisis, call or text</span><b>988</b></a>
-      <a href="tel:211"><span>Any kind of help</span><b>211</b></a></div>
-    <div class="cv-in">
-      <a class="dotrow" data-go="index"><span>White pages, every place by name</span><span class="dots"></span><b data-pg="index"></b></a>
-      <a class="dotrow" data-go="contents"><span>Yellow pages, by what you need</span><span class="dots"></span><b data-pg="contents"></b></a></div>
-    <div class="cv-draft">Draft. Nothing in here has been checked yet. Please don't hand it out.</div></div>`;
+    <div class="cv-art"></div>
+    <div class="cv-head"><h1><span>Hamilton County</span>Help Book</h1></div>
+    <div class="cv-panel">
+      <div class="cv-areas"><span class="long">Free and low-cost help in Chattanooga, East Ridge, Red Bank, Hixson, Ooltewah, Harrison,
+        Soddy-Daisy, Sale Creek, Signal Mountain, Walden, Lookout Mountain and Collegedale</span><span class="short">Free and low-cost help across Hamilton County</span></div>
+      <div class="cv-sos">
+        <a href="tel:911"><span>Emergency</span><b>911</b></a>
+        <a href="tel:988"><span>Crisis, call or text</span><b>988</b></a>
+        <a href="tel:211"><span>Any kind of help</span><b>211</b></a></div>
+      <div class="cv-in">
+        <a class="dotrow" data-go="index"><span>White pages, every place by name</span><span class="dots"></span><b data-pg="index"></b></a>
+        <a class="dotrow" data-go="contents"><span>Yellow pages, by what you need</span><span class="dots"></span><b data-pg="contents"></b></a></div></div>
+    <div class="cv-draft"><span class="long">Draft edition, ${esc(edition)}. Nothing in here has been checked yet. Please don't hand it out.</span><span class="short">Draft, ${esc(edition)}. Not checked yet. Don't hand it out.</span></div></div>`;
+
+  // Fit the sky to this page size: dark wherever the title lands.
+  const art = cur.body.querySelector(".cv-art"), ar = art.getBoundingClientRect();
+  const sc = Math.max(ar.width / CV.W, ar.height / (CV.H - CV.TOP));
+  const headBottom = cur.body.querySelector(".cv-head h1").getBoundingClientRect().bottom - ar.top;
+  art.innerHTML = coverArt(CV.H - ar.height / sc + (headBottom + 16) / sc);
 
   // Right now + how to use
   newPage("front"); cur.topic = "front";
